@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import { errorHandler } from "./middleware/errorHandler";
 import authRoutes from "./modules/auth/routes";
+import bookingRoutes, { eventBookingRoutes } from "./modules/bookings/routes";
 import eventRoutes from "./modules/events/routes";
 
 const app = express();
@@ -13,6 +14,8 @@ app.get("/api/health", (_request, response) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/events", eventBookingRoutes);
+app.use("/api/bookings", bookingRoutes);
 app.use("/api/events", eventRoutes);
 app.use(errorHandler);
 

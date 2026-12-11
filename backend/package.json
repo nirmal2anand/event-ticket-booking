@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "jest --passWithNoTests"
+    "dev": "tsx watch src/server.ts",
+    "test": "jest --passWithNoTests",
+    "test:coverage": "jest --passWithNoTests --coverage --runInBand"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
