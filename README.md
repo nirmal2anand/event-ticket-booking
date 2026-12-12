@@ -71,21 +71,15 @@ Restart `npm run dev` after changing any `.env` file.
 ## 12. Project Structure
 
 ```
+```
 event-ticket-booking/
-├── backend/
-│   ├── prisma/            # schema, migrations, seed
-│   └── src/
-│       ├── modules/       # auth, events, bookings (routes/controller/service/repository)
-│       ├── middleware/    # authenticate, requireAdmin, validate, errorHandler
-│       ├── errors/        # AppError types
-│       └── lib/           # prisma client, clock
-├── frontend/
-│   └── src/
-│       ├── api/  components/  context/  pages/  routes/  hooks/  utils/
-├── docs/                  # screenshots, test reports
-├── prompts/               # raw AI chat history
-├── docker-compose.yml
+├── backend/    # API: prisma/, src/modules (auth, events, bookings), middleware, errors, lib
+├── frontend/   # React app: api, components, context, pages, routes, utils
+├── scripts/    # setup script run by npm run dev
+├── docs/       # screenshots and test reports
+├── prompts/    # raw AI chat history
 └── README.md
+```
 ```
 
 ## Business Rules
