@@ -64,14 +64,6 @@ That's all. `npm install` installs the backend and frontend. `npm run dev` creat
 Restart `npm run dev` after changing any `.env` file.
 </details>
 
-## Demo Accounts
-
-Created by the seed script.
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | _from `backend/prisma/seed.ts`_ | _from `seed.ts`_ |
-| User | _from `backend/prisma/seed.ts`_ | _from `seed.ts`_ |
 
 ## Architecture
 
