@@ -66,11 +66,6 @@ Restart `npm run dev` after changing any `.env` file.
 
 
 
-
-```
-## 12. Project Structure
-
-```
 ```
 event-ticket-booking/
 ├── backend/    # API: prisma/, src/modules (auth, events, bookings), middleware, errors, lib
