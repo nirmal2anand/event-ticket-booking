@@ -2,19 +2,6 @@
 
 A full-stack app for finding events and booking tickets, built as a TDD kata. Users can register, search upcoming events, book tickets and cancel bookings. Admins can manage events and seats.
 
-## Contents
-1. [Features](#features)
-2. [Tech Stack](#tech-stack)
-3. [Clone and Run](#clone-and-run)
-4. [Demo Accounts](#demo-accounts)
-5. [Architecture](#architecture)
-6. [Business Rules](#business-rules)
-7. [API Reference](#api-reference)
-8. [Running Tests](#running-tests)
-9. [Test Report](#test-report)
-10. [Screenshots](#screenshots)
-11. [My AI Usage](#my-ai-usage)
-12. [Known Limitations](#known-limitations)
 
 ## Features
 
@@ -52,13 +39,8 @@ npm run dev
 
 That's all. `npm install` installs the backend and frontend. `npm run dev` creates the `.env` files and the database, adds sample data on the first run, and starts both servers.
 
-| Part | Address |
-|---|---|
-| App (frontend) | http://localhost:5173 |
-| API (backend) | http://localhost:3000/api |
-| Health check | http://localhost:3000/api/health |
+Live Url - https://event-ticket-booking-pearl.vercel.app/login
 
-Stop the app with `Ctrl+C`. The first start takes a little longer because it sets up the database.
 
 <details>
 <summary>Environment variables (created automatically, edit only if needed)</summary>
@@ -177,19 +159,31 @@ Full output is saved in [`docs/test-report/`](docs/test-report/).
 | Screen | Image |
 |---|---|
 | Register | ![Register](docs/screenshots/register.png) |
-| Events | ![Events](docs/screenshots/event.png) |
+| Events | ![Events](docs/screenshots/events.png) |
 | My Bookings | ![My bookings](docs/screenshots/showbooked.png) | |
 
 ## My AI Usage
 
+## My AI Usage
+
 **Tools used**
-- _(list every tool, for example GitHub Copilot and Claude)_
+- **Claude (chat):** planning and guidance.
+- **GitHub Copilot (agent mode in VS Code):** writing the tests and the code.
 
 **How I used them**
-- _(what you used each one for, what you reviewed, what you changed by hand)_
+- I gave Claude the assessment PDF. It helped me turn it into an architecture plan, a list of business rules, and a step-by-step build order with a ready-made prompt for each small part.
+- I used Claude to choose the stack. I picked Node, TypeScript and Express, with SQLite instead of PostgreSQL because it needs no Docker or database install and the brief allows it.
+- I sent Copilot one small part at a time, such as "write only the failing tests for registration." I checked that the tests failed, committed them, then asked for the code, checked that they passed, and committed again. This gave me the Red, Green, Refactor history.
+- I wrote and ran every commit myself in PowerShell. I used a small helper that adds the `Co-authored-by:` trailer, and I committed after reading the changes and running the tests.
 
 **Reflection**
-- _(what got faster, what the AI got wrong and how you caught it, what you learned)_
+- **What got faster:** boilerplate, test setup, and repeated code such as schemas, services, and form pages. Writing tests first in small steps kept each change easy to review.
+- **What went wrong:**
+  - Copilot kept running `npm run dev` and watch-mode tests, which never finish, so it got stuck waiting. I fixed this by making the test scripts run once and by adding a `.github/copilot-instructions.md` file with rules for it.
+  - Registration failed with a 404 because the frontend pointed at port 4000 while my backend ran on port 3000. I found it by checking `backend/.env` and the Network tab in the browser, then fixed `VITE_API_URL`.
+  - My first README still described PostgreSQL and Docker after I switched to SQLite, so I rewrote it to match the real setup.
+- **What I learned:** AI output needs checking. I ran the tests and the app myself, and I read the code before committing. I also learned how to prevent overselling with a database transaction, and how a `Clock` makes time-based rules testable.
+- **What I would do differently:** I'd write the project rules for Copilot at the start, and I'd confirm the ports and `.env` files before building the frontend.
 
 Every AI-assisted commit has a `Co-authored-by:` trailer. The full, unedited chat history is in [`prompts/`](prompts/).
 
