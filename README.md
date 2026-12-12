@@ -65,7 +65,7 @@ Restart `npm run dev` after changing any `.env` file.
 </details>
 
 
-## Architecture
+
 
 ```
 ## 12. Project Structure
@@ -80,7 +80,7 @@ event-ticket-booking/
 ├── prompts/    # raw AI chat history
 └── README.md
 ```
-```
+
 
 ## Business Rules
 
