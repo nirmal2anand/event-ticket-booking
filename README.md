@@ -80,13 +80,6 @@ Created by the seed script.
 Route → Middleware (auth, validation) → Controller → Service → Repository → SQLite
 ```
 
-- **Controllers** handle HTTP only.
-- **Services** hold all business rules and receive dependencies through constructors.
-- **Repositories** are the only layer that touches the database.
-- **Clock abstraction** makes time-based rules (past events, cancellation) testable.
-- **Transactions** keep seat counts correct when booking or cancelling, so seats never go below zero.
-- Prices are stored as whole numbers in minor units (for example paise or cents).
-
 ```
 event-ticket-booking/
 ├── backend/    # API: prisma/, src/modules (auth, events, bookings), middleware, errors, lib
@@ -108,23 +101,6 @@ event-ticket-booking/
 | Cancellation | Owner only, only before the event starts, seats are returned, cannot be cancelled twice |
 | Admin actions | Create, update, delete and add seats are admin-only |
 
-## API Reference
-
-All endpoints except register and login need the header `Authorization: Bearer <token>`.
-
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | Public | Register |
-| POST | `/api/auth/login` | Public | Log in, receive a JWT |
-| POST | `/api/events` | Admin | Create an event |
-| GET | `/api/events` | User | List upcoming events |
-| GET | `/api/events/search` | User | Search: `name`, `venue`, `category`, `dateFrom`, `dateTo`, `minPrice`, `maxPrice` |
-| PUT | `/api/events/:id` | Admin | Update an event |
-| DELETE | `/api/events/:id` | Admin | Delete an event |
-| POST | `/api/events/:id/book` | User | Book tickets: `{ "tickets": 2 }` |
-| POST | `/api/events/:id/add-seats` | Admin | Add seats: `{ "seats": 50 }` |
-| GET | `/api/bookings/me` | User | My bookings |
-| POST | `/api/bookings/:id/cancel` | User | Cancel my booking |
 
 Errors use one format:
 ```json
@@ -145,20 +121,11 @@ npm run test:coverage
 
 Tests use a separate `test.db` database, so your development data is never touched.
 
-## Test Report
-
-Full output is saved in [`docs/test-report/`](docs/test-report/).
-
-| Suite | Tests | Passed | Failed | Coverage |
-|---|---|---|---|---|
-| Backend | _ | _ | _ | _% |
-| Frontend | _ | _ | _ | _% |
-
 ## Screenshots
 
 | Screen | Image |
 |---|---|
-| Register | ![Register](docs/screenshots/register.png) |
+| Register | ![Register](docs/screenshots/Register.png) |
 | Events | ![Events](docs/screenshots/events.png) |
 | My Bookings | ![My bookings](docs/screenshots/showbooked.png) | |
 
