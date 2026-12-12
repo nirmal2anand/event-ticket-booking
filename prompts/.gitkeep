@@ -1,0 +1,89 @@
+Prompt 1- Create a ARCHITECTURE.md file for Event Ticket Booking web app split into backend and frontend folders. For the backend, use Node.js, Express, TypeScript, Prisma, and SQLite with Users, Events, and Bookings tables, JWT authentication, Zod validation, Jest tests, and atomic transactions so seats update safely without overbooking. For the frontend, use React, Vite, TypeScript, and Axios (VITE_API_URL) to build pages for browsing events, booking or canceling tickets, user login, and admin event management, along with a vercel.json rewrite for SPA routing. Finally, deploy the backend on Render (running Prisma push and seed on build) and the frontend on Vercel, then link them using CORS_ORIGIN
+
+
+Read ARCHITECTURE.md. Work in small stages. After each stage, stop, show real
+output, and wait for me to say "next". Never run "npm run dev" or git commands.
+Stage 1: create .gitignore, the folders (backend, frontend, docs, prompts), and
+.github/copilot-instructions.md (TDD rules, never run watch mode or git,
+never fake test results, SQLite on port 3000).
+Stage 2: backend tooling only: package.json, tsconfig, Express, Jest + Supertest
+("test" runs once), .env.example and a real .env (DATABASE_URL="file:./dev.db",
+DATABASE_URL_TEST="file:./test.db", JWT_SECRET, JWT_EXPIRES_IN=1d, PORT=3000,
+CORS_ORIGIN=http://localhost:5173).
+Stage 3 (RED): failing test for GET /api/health returning 200.
+Stage 4 (GREEN): app.ts and server.ts so it passes.
+Stage 5: Prisma 6 with SQLite: schema (User, Event, Booking per Section 4.1),
+first migration, and a seed (1 admin, 1 user, 10 future events, 2 sold out).
+Tell me the seeded emails and passwords.
+Stage 6 (RED): failing tests for the error handler, Zod validate middleware and Clock.
+Stage 7 (GREEN): implement them. Show the full-suite output.
+Same rules: small stages, stop after each, wait for "next", real output only.
+Tests use the test database and clean data between tests.
+Stage 1 (RED): failing tests for POST /api/auth/register (201 with user and
+token and no passwordHash, duplicate email 409, invalid email 400, short
+password 400, missing fields 400, email lowercase).
+Stage 2 (GREEN): implement it with bcrypt, Zod, service, repository, controller.
+Role is always USER.
+Stage 3 (RED): failing tests for POST /api/auth/login (200 with token, wrong
+password 401, unknown email 401 with the same message, token has user id and role).
+Stage 4 (GREEN): implement login and a JWT token service.
+Stage 5 (RED): failing tests for authenticate and requireAdmin middleware
+(no header 401, bad or expired token 401, valid token sets req.user, non-admin 403).
+Stage 6 (GREEN): implement both. Show the full-suite output.
+Same rules. Use test helpers that create an admin and a user with tokens.
+Stage 1 (RED): POST /api/events (admin 201, user 403, no token 401, duplicate
+code 409 with a clear message, invalid input 400). Categories: CONCERT,
+CONFERENCE, SPORTS, THEATRE. ticketPrice is a whole number in minor units.
+Stage 2 (GREEN): implement it.
+Stage 3 (RED): GET /api/events: past events excluded, sorted by date ascending,
+empty list 200 with [], no token 401. Use the Clock.
+Stage 4 (GREEN): implement it.
+Stage 5 (RED): GET /api/events/search with name, venue, category, dateFrom,
+dateTo, minPrice, maxPrice: each filter, combined, case-insensitive partial
+match, no match [], invalid ranges 400, and /search is not treated as an id.
+Stage 6 (GREEN): implement it, registered before /api/events/:id, with
+case-insensitive search that works on SQLite.
+Stage 7 (RED): PUT /api/events/:id (admin 200, keeps own code, another event's
+code 409, user 403, unknown 404, invalid 400, seats not negative) and
+DELETE /api/events/:id (204, 403, 404, 409 if confirmed bookings exist) and
+POST /api/events/:id/add-seats (valid increase; 0, negative, decimal, string
+and missing 400; 403; 404).
+Stage 8 (GREEN): implement all three. Show the full-suite output.
+Same rules.
+Stage 1 (RED): POST /api/events/:id/book with { "tickets": 2 }: 201, seats
+decrease, booking stores user, event, tickets, pricePerTicket (price at booking
+time), totalPrice, bookedAt, status CONFIRMED. Tickets 0, -1, 1.5, "2" and
+missing give 400 with seats unchanged. More than the seats left is rejected
+with seats unchanged. Sold-out event, past or started event (Clock), unknown
+event 404, and no token 401. Later price changes do not change old bookings.
+Stage 2 (GREEN): implement it in ONE database transaction with an atomic
+conditional seat decrement so seats never go below 0.
+Stage 3: concurrency test: 5 seats, 10 users each book 1 ticket at once: exactly
+5 succeed, seats end at 0. Fix "database is locked" if it appears.
+Stage 4 (RED): GET /api/bookings/me (only own bookings, newest first, event
+summary, canCancel true only when CONFIRMED and the event has not started) and
+POST /api/bookings/:id/cancel (owner 200, CANCELLED, cancelledAt set, seats
+restored, other user 403, unknown 404, after start 400 with seats unchanged,
+cancel twice 409 with seats not increased again). Say which already pass.
+Stage 5 (GREEN): implement both; cancel is ONE transaction.
+Stage 6: add "test:coverage" with at least 90% lines and functions for services.
+Run it and show the real output. Do not lower thresholds.Same rules. Frontend tests run once ("vitest run"). Never run "npm run dev".
+Stage 1: frontend/ with Vite, React 18, TypeScript, Tailwind, React Router,
+Axios, Vitest + React Testing Library. frontend/.env.example and .env with
+VITE_API_URL=http://localhost:3000/api. Axios client with a Bearer token and
+401 handling. Make sure backend CORS allows http://localhost:5173.
+Stage 2 (RED): failing tests for AuthContext (login, register, logout, restore,
+isAdmin) and ProtectedRoute and AdminRoute.
+Stage 3 (GREEN): implement them, plus Login and Register pages and a Navbar.
+Stage 4 (RED): failing tests for isEventStarted, formatPrice, formatDateTime,
+isSoldOut, plus the Book button (disabled "Sold out" at 0 seats, "Started" when
+started) and BookModal (quantity 1 to seats left, live total, calls the API
+with { tickets }).
+Stage 5 (GREEN): implement the helpers, the events page (cards, "Only N left!"
+at 5 seats or fewer, skeletons, empty and error states), SearchFilters
+(debounced, synced to the URL), Book button and BookModal with toasts.
+Stage 6 (RED): failing tests for My Bookings (status badge, Cancel only when
+canCancel, confirm dialog before the API call).
+Stage 7 (GREEN): build My Bookings, the admin page (upcoming events only; add,
+edit, delete with confirm and inline server errors) and an Add seats action.
+Show "npm run build" and the full test output.
