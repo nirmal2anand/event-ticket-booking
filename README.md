@@ -2,6 +2,7 @@
 
 A full-stack app for finding events and booking tickets, built as a TDD kata. Users can register, search upcoming events, book tickets and cancel bookings. Admins can manage events and seats.
 
+Live Url - https://event-ticket-booking-pearl.vercel.app/login
 
 ## Features
 
@@ -38,8 +39,6 @@ npm run dev
 ```
 
 That's all. `npm install` installs the backend and frontend. `npm run dev` creates the `.env` files and the database, adds sample data on the first run, and starts both servers.
-
-Live Url - https://event-ticket-booking-pearl.vercel.app/login
 
 
 <details>
