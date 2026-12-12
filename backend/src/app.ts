@@ -1,4 +1,5 @@
 import "dotenv/config";
+import cors from "cors";
 import express from "express";
 import { errorHandler } from "./middleware/errorHandler";
 import authRoutes from "./modules/auth/routes";
@@ -7,6 +8,7 @@ import eventRoutes from "./modules/events/routes";
 
 const app = express();
 
+app.use(cors({ origin: process.env.CORS_ORIGIN ?? false }));
 app.use(express.json());
 
 app.get("/api/health", (_request, response) => {
